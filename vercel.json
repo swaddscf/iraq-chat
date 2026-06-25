@@ -1,7 +1,7 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "env": {
-    "NEXT_PUBLIC_SUPABASE_URL": "https://xaozqvtdakfhqhcxrbhb.supabase.co",
-    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_aForTpU0p7vBibsZBfnJfA_kf1thLLJ",
     "VITE_SUPABASE_URL": "https://xaozqvtdakfhqhcxrbhb.supabase.co",
     "VITE_SUPABASE_ANON_KEY": "sb_publishable_aForTpU0p7vBibsZBfnJfA_kf1thLLJ",
     "VITE_GOOGLE_CLIENT_ID": "1065078894672-rmp5kp8vfjns5rn9kp5psfp16g691043.apps.googleusercontent.com",
