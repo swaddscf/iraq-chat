@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: iraq-chat-api
+    env: node
+    buildCommand: cd api && npm install
+    startCommand: cd api && npm start
+    envVars:
+      - key: SUPABASE_URL
+        value: https://xaozqvtdakfhqhcxrbhb.supabase.co
+      - key: SUPABASE_ANON_KEY
+        value: sb_publishable_aForTpU0p7vBibsZBfnJfA_kf1thLLJ
+      - key: FULLSTACK_PROJECT_REF
+        value: xaozqvtdakfhqhcxrbhb
+      - key: FULLSTACK_RESTORE_API_URL
+        value: https://designarena.ai/api/fullstack-restore
