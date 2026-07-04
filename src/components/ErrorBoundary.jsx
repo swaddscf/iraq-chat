@@ -1,8 +1,7 @@
 import { Component } from 'react';
-import { motion } from 'framer-motion';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { AlertCircle, RefreshCw } from 'lucide-react';
 
-export default class ErrorBoundary extends Component {
+class ErrorBoundary extends Component {
   constructor(props) {
     super(props);
     this.state = { hasError: false, error: null };
@@ -13,46 +12,39 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.error('ErrorBoundary caught:', error, errorInfo);
+    console.error('Error Boundary caught:', error);
+    console.error('Error Info:', errorInfo);
+    // Log to monitoring service here
   }
 
-  handleReload = () => {
-    this.setState({ hasError: false, error: null });
-    window.location.href = '/';
-  };
-
-  handleRetry = () => {
+  reset = () => {
     this.setState({ hasError: false, error: null });
   };
 
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#0a0e1a] flex flex-col items-center justify-center p-6 text-center">
-          <motion.div
-            initial={{ scale: 0, rotate: -10 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-            className="w-20 h-20 rounded-full bg-red-500/10 flex items-center justify-center mb-6"
-          >
-            <AlertTriangle size={40} className="text-red-400" />
-          </motion.div>
-          <h1 className="text-white font-bold text-xl mb-2">حدث خطأ ما</h1>
-          <p className="text-gray-400 text-sm mb-6 max-w-sm">نعتذر، حدث خطأ غير متوقع. يرجى إعادة المحاولة.</p>
-          {this.state.error && (
-            <pre className="text-xs text-gray-600 bg-white/5 p-3 rounded-xl mb-4 max-w-sm overflow-auto max-h-32 text-left" dir="ltr">
-              {this.state.error.message || String(this.state.error)}
-            </pre>
-          )}
-          <div className="flex gap-3">
-            <button onClick={this.handleRetry} className="px-5 py-2.5 rounded-xl bg-white/5 text-gray-300 font-medium text-sm hover:bg-white/10 transition-colors">إعادة المحاولة</button>
-            <button onClick={this.handleReload} className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity text-sm">
-              <RefreshCw size={16} /> الصفحة الرئيسية
+        <div className="min-h-screen bg-[#0a0e1a] flex items-center justify-center p-4">
+          <div className="max-w-md w-full bg-[#0d1320]/80 backdrop-blur-xl border border-red-500/30 rounded-3xl p-8 text-center">
+            <AlertCircle className="mx-auto mb-4 text-red-400" size={48} />
+            <h2 className="text-xl font-bold text-white mb-2">حدث خطأ ما 😞</h2>
+            <p className="text-gray-400 mb-6 text-sm">
+              عذراً، حدثت مشكلة غير متوقعة. يرجى المحاولة مجدداً.
+            </p>
+            <button
+              onClick={this.reset}
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-emerald-500/20 transition-all"
+            >
+              <RefreshCw size={18} />
+              حاول مجدداً
             </button>
           </div>
         </div>
       );
     }
+
     return this.props.children;
   }
 }
+
+export default ErrorBoundary;
