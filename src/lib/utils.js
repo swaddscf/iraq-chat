@@ -1,22 +1,3 @@
-// Format date in Arabic
-export const formatDateAr = (date) => {
-  if (!date) return '';
-  const d = new Date(date);
-  const now = new Date();
-  const diffTime = Math.abs(now - d);
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-  if (diffDays === 0) {
-    // Today
-    return d.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
-  } else if (diffDays === 1) {
-    return 'أمس';
-  } else if (diffDays < 7) {
-    return `${diffDays} أيام`;
-  }
-  return d.toLocaleDateString('ar-IQ');
-};
-
 // Format time in minutes:seconds
 export const formatTime = (seconds) => {
   if (!seconds || seconds < 0) return '0:00';
@@ -68,6 +49,9 @@ export const getNameColor = (username) => {
   return colors[hash % colors.length];
 };
 
+// Quick reactions
+export const QUICK_REACTIONS = ['❤️', '👍', '😂', '🔥', '🎉', '🙏', '😍', '😮'];
+
 // Validate email
 export const isValidEmail = (email) => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -95,9 +79,6 @@ export const debounce = (func, delay = 300) => {
     timeoutId = setTimeout(() => func(...args), delay);
   };
 };
-
-// Quick reactions
-export const QUICK_REACTIONS = ['❤️', '👍', '😂', '🔥', '🎉', '🙏', '😍', '😮'];
 
 // Message type detection
 export const getMessageType = (message) => {
