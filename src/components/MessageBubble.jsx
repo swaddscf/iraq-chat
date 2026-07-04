@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Pause } from 'lucide-react';
 import { formatTimestamp, getAvatarColor, getInitials, formatTime, getNameColor, QUICK_REACTIONS } from '../lib/utils';
 import TextFormatter from './TextFormatter';
@@ -200,15 +200,17 @@ export default function MessageBubble({ message, isOwn, showAvatar, showName, on
           </button>
         )}
         <div className="relative">
-          {showQuickReactions && (
-            <QuickReactions 
-              isOwn={isOwn} 
-              onSelect={(emoji) => { 
-                onReact?.(message, emoji); 
-                setShowQuickReactions(false); 
-              }} 
-            />
-          )}
+          <AnimatePresence>
+            {showQuickReactions && (
+              <QuickReactions 
+                isOwn={isOwn} 
+                onSelect={(emoji) => { 
+                  onReact?.(message, emoji); 
+                  setShowQuickReactions(false); 
+                }} 
+              />
+            )}
+          </AnimatePresence>
           <div
             onMouseDown={handlePressStart}
             onTouchStart={handlePressStart}
